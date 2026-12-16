@@ -5,6 +5,7 @@ import { filterSearch, type FilterSearch } from '@/lib/filters'
 import { leftoverFilters, mediaPage, TABS } from '@/lib/queries'
 import { isSeason, nextSeason, prevSeason, seasonLabel, type SeasonRef } from '@/lib/season'
 import { FilterBar } from '@/components/app/filter-bar'
+import { Sfx } from '@/components/app/sfx'
 import { InfiniteGrid } from '@/components/app/infinite-grid'
 import { buttonVariants } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -73,6 +74,7 @@ function SeasonPage() {
         </p>
         <h1 className="mt-2 font-display text-8xl leading-[0.85] sm:text-[10rem]">
           {ref.season} {ref.year}
+          <Sfx word="gogo" tone="teal" className="ml-1 h-[0.5em] -rotate-6 align-top" />
         </h1>
         <p className="mt-4 max-w-xl text-muted-foreground">
           Every show airing this season, with live episode countdowns. Bookmark what you watch and

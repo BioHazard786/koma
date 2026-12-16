@@ -7,27 +7,35 @@ import { toggleWatch, useWatchlist } from '@/lib/watchlist'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
-import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { toast } from '@/components/ui/toast'
 import { Countdown } from './countdown'
+import { useSakuga } from './sakuga'
+import { pop } from './sfx'
 
 /** Icon toggle on cards; `cta` renders the hero's labelled primary action (teal = primary path). */
 export function WatchButton({ id, title, cta }: { id: number; title: string; cta?: boolean }) {
   const { has } = useWatchlist()
   const on = has(id)
+  useSakuga('button')
   return (
-    <Button
-      variant={cta ? (on ? 'outline' : 'default') : on ? 'secondary' : 'outline'}
-      size={cta ? 'lg' : 'icon-sm'}
-      className={cn(cta && 'h-11 rounded-sm border-2 border-foreground px-5 text-base')}
-      aria-pressed={on}
-      aria-label={
-        cta ? undefined : on ? `Remove ${title} from watchlist` : `Add ${title} to watchlist`
-      }
-      onClick={() => {
+    <sakuga-button
+      variant={cta ? undefined : 'secondary'}
+      className={cn(
+        '[&::part(button)]:inline-flex [&::part(button)]:items-center [&::part(button)]:gap-2',
+        cta
+          ? '[&::part(button)]:h-11 [&::part(button)]:px-5'
+          : '[&::part(button)]:size-7 [&::part(button)]:justify-center [&::part(button)]:p-0 [&_svg]:size-4',
+        // Same fills as the old Button variants: teal = primary path, soft teal = saved.
+        cta && !on && '[&::part(button)]:bg-primary',
+        !cta && on && '[&::part(button)]:bg-secondary',
+      )}
+      onClick={(e) => {
         toggleWatch(id)
+        // Lands a check on the button: only for an add, a removal is not a win.
+        if (!on) (e.currentTarget as HTMLElement & { done?: () => void }).done?.()
+        pop(on ? 'byun' : 'kiraan', e.currentTarget, !on)
         toast.add({
           title: on ? 'Removed from watchlist' : 'Added to watchlist',
           description: title,
@@ -45,8 +53,19 @@ export function WatchButton({ id, title, cta }: { id: number; title: string; cta
       }}
     >
       {on ? <BookmarkCheckIcon /> : <BookmarkIcon />}
-      {cta && (on ? 'On your watchlist' : 'Add to watchlist')}
-    </Button>
+      {cta ? (
+        on ? (
+          'On your watchlist'
+        ) : (
+          'Add to watchlist'
+        )
+      ) : (
+        // The element forwards no aria-label, so the name rides in the slot.
+        <span className="sr-only">
+          {on ? `Remove ${title} from watchlist` : `Add ${title} to watchlist`}
+        </span>
+      )}
+    </sakuga-button>
   )
 }
 

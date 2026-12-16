@@ -9,6 +9,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/
 import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
 import { MediaCard } from './media-card'
+import { Sfx } from './sfx'
 
 export const gridClass = (view: 'grid' | 'list') =>
   cn(
@@ -65,6 +66,9 @@ export function InfiniteGrid({
     return (
       <Empty>
         <EmptyHeader>
+          <EmptyMedia>
+            <Sfx word="gigigi" className="text-6xl" />
+          </EmptyMedia>
           <EmptyTitle>Couldn't reach AniList</EmptyTitle>
           <EmptyDescription>{q.error.message}</EmptyDescription>
         </EmptyHeader>

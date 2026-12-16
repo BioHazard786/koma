@@ -3,6 +3,7 @@ import { filterSearch } from '@/lib/filters'
 import { mediaPage } from '@/lib/queries'
 import { FilterBar } from '@/components/app/filter-bar'
 import { InfiniteGrid } from '@/components/app/infinite-grid'
+import { Sfx } from '@/components/app/sfx'
 
 const options = (s: ReturnType<typeof filterSearch.parse>) =>
   mediaPage({ search: s.q, genre_in: s.genre ? [s.genre] : undefined, sort: s.sort })
@@ -24,7 +25,9 @@ function SearchPage() {
   const navigate = Route.useNavigate()
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-7xl leading-[0.85] sm:text-8xl">Search</h1>
+      <h1 className="font-display text-7xl leading-[0.85] sm:text-8xl">
+        Search <Sfx word="hyun" tone="teal" className="ml-1 h-[0.5em] -rotate-6 align-top" />
+      </h1>
       <FilterBar
         value={s}
         onChange={(p) => navigate({ search: (prev) => ({ ...prev, ...p }), replace: true })}

@@ -10,6 +10,7 @@ import { getRequestHeader } from '@tanstack/react-start/server'
 import { HotkeysProvider, detectPlatform } from '@tanstack/react-hotkeys'
 import { CommandMenu } from '../components/app/command-menu'
 import { AnnouncementStrip, Rail } from '../components/app/rail'
+import { Sfx } from '../components/app/sfx'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '../components/ui/sidebar'
 import { Toaster } from '../components/ui/toast'
 
@@ -54,7 +55,10 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       <p className="font-comic text-xl text-primary-foreground">
         <span className="bg-primary px-2">404!</span>
       </p>
-      <h1 className="font-display text-7xl leading-none">Page not found</h1>
+      <h1 className="font-display text-7xl leading-none">
+        Page not found{' '}
+        <Sfx word="zudon" tone="teal" className="ml-1 h-[0.5em] -rotate-6 align-top" />
+      </h1>
     </div>
   ),
 })

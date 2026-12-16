@@ -2,5 +2,11 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "semi": false,
   "singleQuote": true,
-  "ignorePatterns": ["src/routeTree.gen.ts", "src/components/ui", "bun.lock", "DESIGN.md"]
+  "ignorePatterns": [
+    "src/routeTree.gen.ts",
+    "public/sakuga-vfx",
+    "src/components/ui",
+    "bun.lock",
+    "DESIGN.md"
+  ]
 }

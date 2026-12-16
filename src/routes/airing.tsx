@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { z } from 'zod'
@@ -9,7 +9,8 @@ import { Countdown } from '@/components/app/countdown'
 import { CardSkeletons } from '@/components/app/infinite-grid'
 import { WatchButton } from '@/components/app/media-card'
 import { Button } from '@/components/ui/button'
-import { Toggle } from '@/components/ui/toggle'
+import { useSakuga } from '@/components/app/sakuga'
+import { pop, Sfx } from '@/components/app/sfx'
 import type { AiringSlot } from '@/lib/anilist'
 
 export const Route = createFileRoute('/airing')({
@@ -28,6 +29,24 @@ function Airing() {
   const navigate = Route.useNavigate()
   const lang = useTitleLang()
   const { has } = useWatchlist()
+  useSakuga('toggle')
+  const toggle = useRef<HTMLElement & { checked: boolean }>(null)
+  const setMine = useEffectEvent((on: boolean) =>
+    navigate({ search: { mine: on || undefined }, replace: true }),
+  )
+  useEffect(() => {
+    const el = toggle.current!
+    const on = () => {
+      pop(el.checked ? 'gachan' : 'shun', el)
+      setMine(el.checked)
+    }
+    el.addEventListener('change', on)
+    return () => el.removeEventListener('change', on)
+  }, [])
+  // `checked` lives in the attribute, so this syncs before and after the script upgrades the element.
+  useEffect(() => {
+    toggle.current?.toggleAttribute('checked', !!mine)
+  }, [mine])
   // Hour-aligned so the query key is stable across renders.
   const [from] = useState(() => Math.floor(Date.now() / 3600_000) * 3600)
   const to = from + 7 * 86400
@@ -54,22 +73,25 @@ function Airing() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="font-display text-7xl leading-[0.85] sm:text-8xl">Airing this week</h1>
-        <Toggle
-          variant="outline"
-          pressed={!!mine}
-          onPressedChange={(p) => navigate({ search: { mine: p || undefined }, replace: true })}
-        >
-          Watchlist only
-        </Toggle>
+        <h1 className="font-display text-7xl leading-[0.85] sm:text-8xl">
+          Airing this week{' '}
+          <Sfx word="dododo" tone="teal" className="ml-1 h-[0.5em] -rotate-6 align-top" />
+        </h1>
+        <div className="flex items-center gap-3 text-sm">
+          <sakuga-toggle ref={toggle} label="Watchlist only" />
+          <span aria-hidden>Watchlist only</span>
+        </div>
       </header>
 
       {q.isPending ? (
         <CardSkeletons n={6} />
       ) : q.isError && !days.length ? (
-        <Button variant="comic" className="self-start" onClick={() => q.refetch()}>
-          Couldn't load. Try again
-        </Button>
+        <div className="flex items-center gap-3">
+          <Sfx word="gigigi" className="text-5xl" />
+          <Button variant="comic" onClick={() => q.refetch()}>
+            Couldn't load. Try again
+          </Button>
+        </div>
       ) : !days.length ? (
         <p className="text-muted-foreground">
           {mine ? 'Nothing from your watchlist airs this week.' : 'Nothing scheduled.'}

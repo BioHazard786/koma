@@ -140,6 +140,58 @@ body {
   }
 }
 
+/*
+ * Sakuga VFX elements (public/sakuga-vfx): Koma ink + teal over their lavender defaults.
+ * Their defaults sit in :where(:root), so these win without !important.
+ */
+:root {
+  --sk-card: var(--background);
+  --sk-ink: var(--foreground);
+  --sk-dim: var(--muted-foreground);
+  --sk-soft: var(--secondary);
+  --sk-pri: var(--primary);
+  --sk-pri-ink: #000;
+  --sk-on-pri: #000;
+  --sk-acc: var(--color-action-strong);
+  --sk-track: var(--input);
+  --sk-r: var(--radius);
+  --sk-bw: 2px;
+  /* The press shadow: hard, bottom-left. */
+  --sk-sh: -2px 2px 0 var(--foreground);
+}
+/* Layered so Tailwind's [&::part(...)] utilities can override per use. */
+@layer base {
+  /* Same hover as the `press` utility: sink flush into the shadow. `translate` composes with the squash's transform. */
+  sakuga-button::part(button) {
+    font: 700 1rem/1 var(--font-sans);
+    transition:
+      translate 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
+  @media (hover: hover) {
+    sakuga-button::part(button):hover {
+      translate: -2px 2px;
+      box-shadow: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    sakuga-button::part(button) {
+      transition: none;
+    }
+  }
+  sakuga-button:not(:defined) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 1.75rem;
+  }
+  /* Its frames are painted lavender + pink, so tone them to manga ink. The drawing overflows on purpose. */
+  sakuga-toggle {
+    filter: grayscale(1);
+    margin: 0;
+  }
+}
+
 ::selection {
   background: var(--primary);
   color: var(--primary-foreground);

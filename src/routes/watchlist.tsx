@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
-import { BookmarkIcon, DownloadIcon, UploadIcon } from 'lucide-react'
+import { DownloadIcon, UploadIcon } from 'lucide-react'
 import type { MediaCard as Media } from '@/lib/anilist'
 import { sequelIds } from '@/lib/media'
 import { mediaByIds } from '@/lib/queries'
@@ -8,6 +8,7 @@ import { currentSeason } from '@/lib/season'
 import { exportWatchlist, importItems, parseWatchlist, useWatchlist } from '@/lib/watchlist'
 import { CardSkeletons, gridClass } from '@/components/app/infinite-grid'
 import { MediaCard } from '@/components/app/media-card'
+import { Sfx } from '@/components/app/sfx'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
@@ -71,7 +72,9 @@ function Watchlist() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="font-display text-7xl leading-[0.85] sm:text-8xl">Watchlist</h1>
+        <h1 className="font-display text-7xl leading-[0.85] sm:text-8xl">
+          Watchlist <Sfx word="kira" tone="teal" className="ml-1 h-[0.5em] -rotate-6 align-top" />
+        </h1>
         <div className="flex gap-2">
           <Button variant="outline" disabled={!ids.length} onClick={exportWatchlist}>
             <DownloadIcon /> Export
@@ -90,8 +93,8 @@ function Watchlist() {
       {!ids.length ? (
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <BookmarkIcon />
+            <EmptyMedia>
+              <Sfx word="fuwa" className="text-6xl" />
             </EmptyMedia>
             <EmptyTitle>Nothing saved yet</EmptyTitle>
             <EmptyDescription>
